@@ -50,25 +50,25 @@ clone_custom_packages () {
     mkdir -p ${path}
 
     # 主题
-    git clone https://github.com/itsmaiGe/luci-theme-7dollar.git ${path}luci-theme-7dollar
+# [已移除主题]     git clone https://github.com/itsmaiGe/luci-theme-7dollar.git ${path}luci-theme-7dollar
     
-    git clone https://github.com/jerrykuku/luci-theme-argon.git ${path}luci-theme-argon
+# [已移除主题]     git clone https://github.com/jerrykuku/luci-theme-argon.git ${path}luci-theme-argon
 
-    git clone https://github.com/mrjoechen/luci-theme-carbon.git ${path}luci-theme-carbon
+# [已移除主题]     git clone https://github.com/mrjoechen/luci-theme-carbon.git ${path}luci-theme-carbon
 
-    git clone https://github.com/sirpdboy/luci-theme-kucat.git ${path}luci-theme-kucat
-    git clone https://github.com/sirpdboy/luci-app-kucat-config.git ${path}luci-app-kucat-config
+# [已移除主题]     git clone https://github.com/sirpdboy/luci-theme-kucat.git ${path}luci-theme-kucat
+# [已移除主题]     git clone https://github.com/sirpdboy/luci-app-kucat-config.git ${path}luci-app-kucat-config
 
-    git clone https://github.com/eamonxg/luci-theme-aurora.git ${path}luci-theme-aurora
+# [已移除主题]     git clone https://github.com/eamonxg/luci-theme-aurora.git ${path}luci-theme-aurora
 
-    git clone https://github.com/derisamedia/luci-theme-arwi.git ${path}luci-theme-arwi
+# [已移除主题]     git clone https://github.com/derisamedia/luci-theme-arwi.git ${path}luci-theme-arwi
 
-    git clone https://github.com/derisamedia/luci-theme-alpha.git ${path}luci-theme-alpha
-    git clone https://github.com/animegasan/luci-app-alpha-config.git ${path}luci-app-alpha-config
+# [已移除主题]     git clone https://github.com/derisamedia/luci-theme-alpha.git ${path}luci-theme-alpha
+# [已移除主题]     git clone https://github.com/animegasan/luci-app-alpha-config.git ${path}luci-app-alpha-config
 
-    git clone https://github.com/AngelaCooljx/luci-theme-material3.git ${path}luci-theme-material3
+# [已移除主题]     git clone https://github.com/AngelaCooljx/luci-theme-material3.git ${path}luci-theme-material3
 
-    git clone https://github.com/anothaDev/luci-theme-vantage.git ${path}luci-theme-vantage
+# [已移除主题]     git clone https://github.com/anothaDev/luci-theme-vantage.git ${path}luci-theme-vantage
 
 
     # git clone https://github.com/hakureiyuyuko/luci-theme-ctmodem.git ${path}luci-theme-ctmodem
@@ -93,7 +93,7 @@ clone_custom_packages () {
     
 
     # sed -i '/^[\t ]*PKG_VERSION:=/ s/\(PKG_VERSION:= *\)[^0-9.]*\([0-9.]*\)[^0-9.]*/\1\2/' "${path}luci-theme-alpha-reborn/Makefile"
-    sed -i '/^[\t ]*PKG_VERSION:=/ s/\(PKG_VERSION:= *\)[^0-9.]*\([0-9.]*\)[^0-9.]*/\1\2/' "${path}luci-theme-alpha/Makefile"
+# [已移除主题]     sed -i '/^[\t ]*PKG_VERSION:=/ s/\(PKG_VERSION:= *\)[^0-9.]*\([0-9.]*\)[^0-9.]*/\1\2/' "${path}luci-theme-alpha/Makefile"
 
     
     local target="luci.main.mediaurlbase="
