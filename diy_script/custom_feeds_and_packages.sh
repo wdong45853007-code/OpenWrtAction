@@ -151,6 +151,6 @@ EOF
 
     # 上游 LEDE 已删除的 LuCI 面板，从 kenzok8/jell 稀疏取回
     jell_sparse_clone luci-app-socat
-    jell_sparse_clone luci-app-verysync
+    # jell_sparse_clone luci-app-verysync   # 已取消编译，不再拉源码
     jell_sparse_clone luci-app-v2ray-server
 }
