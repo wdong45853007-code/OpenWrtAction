@@ -150,6 +150,8 @@ EOF
     #-------------------------------------------end设置默认主题------------------------------------------
 
     # 上游 LEDE 已删除的 LuCI 面板，从 kenzok8/jell 稀疏取回
+    # LEDE 24.10 已移除 Turbo ACC 应用（fw4 时代改由防火墙页面的流量分载 + fullcone 承担），从 jell 取回面板
+    jell_sparse_clone luci-app-turboacc
     jell_sparse_clone luci-app-socat
     # jell_sparse_clone luci-app-verysync   # 已取消编译，不再拉源码
     jell_sparse_clone luci-app-v2ray-server
