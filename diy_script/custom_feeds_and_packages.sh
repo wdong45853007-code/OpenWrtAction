@@ -136,6 +136,10 @@ cat << "EOF" > files/etc/uci-defaults/zz-set-default-theme
 # uci set luci.main.mediaurlbase=/luci-static/vantage
 # uci commit luci
 
+# 强制 LuCI 默认语言为简体中文（iStore 前端语言仍跟随浏览器）
+uci set luci.main.lang='zh_cn'
+uci commit luci
+
 exit 0
 EOF
 
