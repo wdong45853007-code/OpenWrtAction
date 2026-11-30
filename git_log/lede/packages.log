@@ -1,0 +1,15 @@
+<details> <summary> <b>packages new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/coolsnowwolf/packages/compare/7f1e8c1a3ba5f39c0dc3f98dd52e6a40dee0d579...8624a19a1d9e6794df8b541f05354b9ab6520d98)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+8624a19a|coolsnowwolf|Sun Nov 29 16:36:52 2026 +0800|pon: add GPON mode for H3C HM2004-DU
+3ffc1b19|coolsnowwolf|Sun Nov 29 03:10:43 2026 +0800|ovpn-backports: select EIP93 hybrid AES-GCM on AN7581
+8ecc559f|coolsnowwolf|Sun Nov 29 00:36:58 2026 +0800|pon: display BSP PPE status and bound flows in FTTR
+e8526a06|coolsnowwolf|Sat Nov 28 23:40:39 2026 +0800|pon: add FTTR controller and LuCI packages
+17867576|EngineerLuo|Sat Nov 28 21:30:54 2026 +0800|airoha-xpon: avoid taking TX locks during deferred probe
+5048116c|coolsnowwolf|Sat Nov 28 21:25:49 2026 +0800|airoha: recover EPON burst TX after repeated MPCP timeouts
+038d15db|github-actions[bot]|Sat Nov 28 10:38:09 2026 +0000|ci: sync upstream packages
+</details>

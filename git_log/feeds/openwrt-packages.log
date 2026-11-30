@@ -1,0 +1,25 @@
+<details> <summary> <b>openwrt-packages new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/kenzok8/openwrt-packages/compare/17b693e1c3b5988342ba8e65695894f844d8091e...056bd2039546a0d5a1517aec3e28eb8b6cef2ddb)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+056bd203|kenzok8|Mon Nov 30 12:43:30 2026 +0800|Rebuild the package index
+c708580b|action|Mon Nov 30 12:43:14 2026 +0800|⛅ sync: refresh packages
+382470c2|action|Mon Nov 30 12:43:14 2026 +0800|⛅ luci-theme-carbon: Align traffic dropdown width with trigger and flatten group dividers
+7c9ab3ab|action|Mon Nov 30 12:43:14 2026 +0800|⛅ luci-app-openclaw: update to 2026.11.30
+d9081455|kenzok8|Mon Nov 30 07:25:49 2026 +0800|Rebuild the package index
+94e08561|action|Mon Nov 30 07:25:31 2026 +0800|🐌 sync: refresh packages
+67ce1f24|kenzok8|Mon Nov 30 07:25:01 2026 +0800|Rebuild the package index
+01545032|action|Mon Nov 30 07:24:45 2026 +0800|🍓 sync: refresh packages
+7c402b1e|kenzok8|Sun Nov 29 22:39:02 2026 +0800|Rebuild the package index
+8d0edf4f|action|Sun Nov 29 22:38:45 2026 +0800|💤 sync: refresh packages
+685622f9|action|Sun Nov 29 22:38:45 2026 +0800|💤 luci-app-amlogic: update to 26.11.2801
+9041a05b|kenzok8|Sun Nov 29 12:09:29 2026 +0800|Rebuild the package index
+20c09228|action|Sun Nov 29 12:09:10 2026 +0800|🎁 sync: refresh packages
+96610af0|kenzok8|Sun Nov 29 07:01:05 2026 +0800|Rebuild the package index
+0d68c022|action|Sun Nov 29 07:00:49 2026 +0800|🐌 sync: refresh packages
+
+
+</details>

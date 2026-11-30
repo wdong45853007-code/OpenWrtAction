@@ -1,0 +1,9 @@
+<details> <summary> <b>lede new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/coolsnowwolf/lede/compare/01d4261e2aaa9c176f0fc41d1788967e54728359...dc66310547ae96ff36a80c6df404f6bb7a1af6a4)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+dc6631054|Miles Poupart|Sat Nov 28 22:00:14 2026 +0800|gettext-full: use gnu2x for GCC 13 compatibility (#14316)
+</details>
