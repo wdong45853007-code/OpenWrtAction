@@ -482,7 +482,22 @@ jobs:
           # defconfig 之后再关一次：编译阶段只读 .config，这里关掉就真的不会编进去
           force_off
 
-          echo "==== 校验：重复代理面板是否关闭 ===="
+          # 防"重复提供同一文件"的经典冲突：defconfig 会把默认值重新打开，必须在这里再压一次
+          conflict_off() {
+            keep="$1"; drop="$2"
+            if grep -qE "^CONFIG_PACKAGE_${keep}=y" .config; then
+              sed -i -E "/^CONFIG_PACKAGE_${drop}=y/d" .config
+              sed -i -E "/^# CONFIG_PACKAGE_${drop} is not set/d" .config
+              echo "# CONFIG_PACKAGE_${drop} is not set" >> .config
+              echo "CONFLICT: ${drop} 与 ${keep} 抢文件，已关闭"
+            fi
+          }
+          conflict_off nano-plus nano
+          conflict_off tc-full tc-tiny
+          conflict_off miniupnpd-nftables miniupnpd
+          conflict_off samba4-server ksmbd-server
+          echo "==== 校验：重复文件提供者 ===="
+          grep -nE '^CONFIG_PACKAGE_(nano|tc-tiny|miniupnpd)=' .config && echo "WARN: 仍有冲突包" || echo "OK: 冲突包均已关闭"          echo "==== 校验：重复代理面板是否关闭 ===="
           grep -nE '^CONFIG_PACKAGE_(luci-app-clashoo|luci-app-daede|luci-app-nikki|clashoo|nikki|mosdns|smartdns)=' .config && echo "WARN: 仍有冲突面板被打开" || echo "OK: 冲突面板均已关闭"
           echo "==== 校验：node 是否已移除 ===="
           grep -nE '^CONFIG_PACKAGE_node' .config || echo "OK: .config 中已无 node"
