@@ -1,17 +1,22 @@
 <details> <summary> <b>small new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/kenzok8/small/compare/be3b4336d33caf71836199961869421ff0145955...1b8f3058e0e4c0982c2d5bffd6df31844a46efbe)  
+#### [:mega: Full Changelog. ](https://github.com/kenzok8/small/compare/1b8f3058e0e4c0982c2d5bffd6df31844a46efbe...0897e3c8dd3f72a4c7a27cf1bd74aaae13aafce2)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-1b8f3058|action|Tue Dec 1 01:33:37 2026 +0800|🍂 v2ray-geodata: sync upstream
-1e87c76a|action|Tue Dec 1 01:33:37 2026 +0800|🍂 luci-app-ssr-plus: sync upstream
-1c20dc6c|action|Tue Dec 1 01:33:37 2026 +0800|🍂 luci-app-passwall2: sync upstream
-b1490dd8|action|Tue Dec 1 01:33:37 2026 +0800|🍂 luci-app-passwall: sync upstream
-73242933|action|Tue Dec 1 01:33:37 2026 +0800|🍂 luci-app-clashoo: update to 1.32.1
-2f16d9d0|action|Tue Dec 1 01:33:37 2026 +0800|🍂 honk: update to 2026.11.30
-1a7e9715|action|Tue Dec 1 01:33:37 2026 +0800|🍂 daed: update to 2026.11.28
-99158612|action|Tue Dec 1 01:33:37 2026 +0800|🍂 dae: update to 2026.11.28
-b53bebb8|action|Tue Dec 1 01:33:37 2026 +0800|🍂 clashoo: sync upstream
+0897e3c8|action|Tue Dec 1 15:58:31 2026 +0800|💭 v2ray-core: update to 5.57.2
+81ac1eb2|action|Tue Dec 1 15:58:31 2026 +0800|💭 v2dat: update to 0.1.7
+d7d5ff7e|action|Tue Dec 1 15:58:31 2026 +0800|💭 trojan-plus: update to 10.0.8
+c8c2ab2f|action|Tue Dec 1 15:58:31 2026 +0800|💭 trojan-go: update to 0.10.15
+7b498b5f|action|Tue Dec 1 15:58:31 2026 +0800|💭 trojan: update to 1.17.4
+0db1ab62|action|Tue Dec 1 15:58:31 2026 +0800|💭 tcping: update to 0.7
+3cc9acc6|action|Tue Dec 1 15:58:31 2026 +0800|💭 ssocks: update to 0.0.18
+b63af6c9|action|Tue Dec 1 15:58:31 2026 +0800|💭 simple-obfs: update to 0.0.13
+d8cb7fd1|action|Tue Dec 1 15:58:31 2026 +0800|💭 shadowsocksr-libev: update to 2.5.12
+3d95f3b0|action|Tue Dec 1 15:58:31 2026 +0800|💭 redsocks2: update to 0.73.3
+88dd32b7|action|Tue Dec 1 15:58:31 2026 +0800|💭 pdnsd-alt: update to 1.3.4
+ee55f8dc|action|Tue Dec 1 15:58:31 2026 +0800|💭 luci-app-honk: update to 2026.12.01
+ed87a3cc|action|Tue Dec 1 15:58:31 2026 +0800|💭 luci-app-homeproxy: sync upstream
+9167d569|action|Tue Dec 1 15:58:31 2026 +0800|💭 dns2socks: update to 2.4
 </details>

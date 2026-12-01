@@ -1,9 +1,0 @@
-<details> <summary> <b>openwrt-passwall new commit log :rocket: </b> </summary>
-
-#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall/compare/447fc03789fea3596c6d94ef8bd44d19791302e6...d89ae2efe51824a6dc7a62365781a31f0d63044d)  
-:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
-
-SHA|Author|Date|Message
--|-|-|-
-d89ae2ef|lwbwrt|Mon Nov 30 20:32:46 2026 +0800|luci: add masque xmux in xray
-</details>
