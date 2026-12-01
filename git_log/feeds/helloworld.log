@@ -1,0 +1,10 @@
+<details> <summary> <b>helloworld new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/fw876/helloworld/compare/4f7eaaf740a5cffd683b203d5d61ac80a0a091a8...156163fa9369b684aec255266c5c0d2d252f9337)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+156163f|coolsnowwolf|Mon Nov 30 23:38:31 2026 +0800|ci: include dns2tcp, ipt2socks and lua-neturl in releases
+76293b4|coolsnowwolf|Mon Nov 30 23:19:50 2026 +0800|luci-app-ssr-plus: quiet nftables checks and drop package probes
+</details>

@@ -1,0 +1,11 @@
+<details> <summary> <b>openwrt-packages new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/kenzok8/openwrt-packages/compare/056bd2039546a0d5a1517aec3e28eb8b6cef2ddb...3d78fc9ea8df53f7a94a2e120308fe1897c77846)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+3d78fc9e|kenzok8|Tue Dec 1 01:33:30 2026 +0800|Rebuild the package index
+6edd2e09|action|Tue Dec 1 01:33:11 2026 +0800|🍉 sync: refresh packages
+c4d13043|action|Tue Dec 1 01:33:11 2026 +0800|🍉 luci-theme-carbon: feat: render topology traffic flows with canvas
+</details>
