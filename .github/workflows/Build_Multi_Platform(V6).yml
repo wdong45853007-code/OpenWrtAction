@@ -814,7 +814,9 @@ jobs:
           # 已在 Load Configuration 的 force_off 里关闭该包
 
           PROBE_PKG="${{ github.event.inputs.probe_pkg }}"
-          if [ -n "$PROBE_PKG" ]; then
+          # 输入可能是 "false"/"False"/空，统一小写，避免 "false" 被当成包名去 make 而报 No rule to make target
+          PROBE_PKG=$(printf '%s' "$PROBE_PKG" | tr 'A-Z' 'a-z' | tr -d ' ')
+          if [ -n "$PROBE_PKG" ] && [ "$PROBE_PKG" != "false" ] && [ "$PROBE_PKG" != "0" ]; then
             echo "==== 单包探针 compile: $PROBE_PKG ===="
             make "$PROBE_PKG/compile" V=s 2>&1 | tail -n 150 || true
             echo "==== 单包探针 install: $PROBE_PKG ===="
