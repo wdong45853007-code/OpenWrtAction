@@ -478,9 +478,30 @@ jobs:
           # 真正的 host node 来自 diy_script/custom_packages/adguardhome 的 PKG_BUILD_DEPENDS）
           sed -i -E '/^CONFIG_PACKAGE_node(=|-)/d' .config
           force_off
+          # 二轮精简要放在 make defconfig 之前：defconfig 会把"被别的包依赖的包"自动补回来，
+          # 若放在 defconfig 之后，就会出现"依赖被删掉、但依赖它的包还在编"→ 打包期报缺 so
+          # （run #36: avahi-dbus-daemon 缺 libdbus-1.so.3 就是 dbus 被删而 libavahi-dbus-support 还留着导致的）
+          SLIM_EXACT="avahi-dbus-daemon avahi-nodbus-daemon avahi-autoipd libavahi-client libavahi-dbus-support libavahi-nodbus-support dbus libdbus btop atop vnstat2 vnstati2 rsync sudo yq zram-swap homebox 3proxy iftop conntrack ookla-speedtest iw bind-dig openssh-server openssh-keygen openssh-sftp-server openssh-sftp-client luci-app-vnstat2"
+          for p in $SLIM_EXACT; do
+            sed -i -E "/^CONFIG_PACKAGE_${p}=y/d; /^# CONFIG_PACKAGE_${p} is not set/d" .config
+            echo "# CONFIG_PACKAGE_${p} is not set" >> .config
+          done
+          # 前缀清空：python3 全套 / perl 全套 / 全时区（保留 zoneinfo-core 与 zoneinfo-asia）
+          for sym in $(grep -oE '^CONFIG_PACKAGE_(python3[^=]*|perl[^=]*|zoneinfo-[a-z-]+)' .config | sed 's/^CONFIG_PACKAGE_//' | sort -u); do
+            case "$sym" in
+              zoneinfo-core|zoneinfo-asia) continue ;;
+            esac
+            sed -i -E "/^CONFIG_PACKAGE_${sym}=y/d; /^# CONFIG_PACKAGE_${sym} is not set/d" .config
+            echo "# CONFIG_PACKAGE_${sym} is not set" >> .config
+          done
           make defconfig
           # defconfig 之后再关一次：编译阶段只读 .config，这里关掉就真的不会编进去
           force_off
+          # 精简项若被 defconfig 因"别人依赖它"重新拉回，说明是真依赖，必须保留，这里列出来便于核对
+          echo "==== 精简项被依赖拉回（这些保留）===="
+          for p in $SLIM_EXACT; do grep -qE "^CONFIG_PACKAGE_${p}=y" .config && echo "DEP-REQUIRED: $p"; done
+          echo "==== 精简项复核（应为空）===="
+          for p in $SLIM_EXACT; do grep -qE "^CONFIG_PACKAGE_${p}=y" .config || echo "SLIMMED: $p"; done
 
           # 防"重复提供同一文件"的经典冲突：defconfig 会把默认值重新打开，必须在这里再压一次
           conflict_off() {
@@ -496,20 +517,7 @@ jobs:
           conflict_off tc-full tc-tiny
           conflict_off miniupnpd-nftables miniupnpd
           conflict_off samba4-server ksmbd-server
-          # 二轮精简：脚本运行时 / 双份守护 / 冗余统计 / 全时区 / 未用工具
-          SLIM_EXACT="avahi-dbus-daemon avahi-autoipd dbus btop atop vnstat2 vnstati2 rsync sudo yq zram-swap homebox 3proxy iftop conntrack ookla-speedtest iw bind-dig openssh-server openssh-keygen openssh-sftp-server openssh-sftp-client luci-app-vnstat2"
-          for p in $SLIM_EXACT; do
-            sed -i -E "/^CONFIG_PACKAGE_${p}=y/d; /^# CONFIG_PACKAGE_${p} is not set/d" .config
-            echo "# CONFIG_PACKAGE_${p} is not set" >> .config
-          done
-          # 前缀清空：python3 全套 / perl 全套 / 全时区（保留 zoneinfo-core 与 zoneinfo-asia）
-          for sym in $(grep -oE '^CONFIG_PACKAGE_(python3[^=]*|perl[^=]*|zoneinfo-[a-z-]+)' .config | sed 's/^CONFIG_PACKAGE_//' | sort -u); do
-            case "$sym" in
-              zoneinfo-core|zoneinfo-asia) continue ;;
-            esac
-            sed -i -E "/^CONFIG_PACKAGE_${sym}=y/d; /^# CONFIG_PACKAGE_${sym} is not set/d" .config
-            echo "# CONFIG_PACKAGE_${sym} is not set" >> .config
-          done
+          # 二轮精简已上移到 defconfig 之前执行；此处只做校验
           echo "==== 校验：二轮精简 ===="
           grep -cE '^CONFIG_PACKAGE_(python3|perl)[^=]*=y' .config || echo "OK: python3/perl 已清空"
           grep -E '^CONFIG_PACKAGE_(htop|tcpdump|iperf3|nmap-full|tc-full|nano-plus|wakeonlan|luci-ssl|luci-mod-dashboard)=' .config | sort || echo "WARN: 保留项缺失"
