@@ -496,8 +496,26 @@ jobs:
           conflict_off tc-full tc-tiny
           conflict_off miniupnpd-nftables miniupnpd
           conflict_off samba4-server ksmbd-server
+          # 二轮精简：脚本运行时 / 双份守护 / 冗余统计 / 全时区 / 未用工具
+          SLIM_EXACT="avahi-dbus-daemon avahi-autoipd dbus btop atop vnstat2 vnstati2 rsync sudo yq zram-swap homebox 3proxy iftop conntrack ookla-speedtest iw bind-dig openssh-server openssh-keygen openssh-sftp-server openssh-sftp-client luci-app-vnstat2"
+          for p in $SLIM_EXACT; do
+            sed -i -E "/^CONFIG_PACKAGE_${p}=y/d; /^# CONFIG_PACKAGE_${p} is not set/d" .config
+            echo "# CONFIG_PACKAGE_${p} is not set" >> .config
+          done
+          # 前缀清空：python3 全套 / perl 全套 / 全时区（保留 zoneinfo-core 与 zoneinfo-asia）
+          for sym in $(grep -oE '^CONFIG_PACKAGE_(python3[^=]*|perl[^=]*|zoneinfo-[a-z-]+)' .config | sed 's/^CONFIG_PACKAGE_//' | sort -u); do
+            case "$sym" in
+              zoneinfo-core|zoneinfo-asia) continue ;;
+            esac
+            sed -i -E "/^CONFIG_PACKAGE_${sym}=y/d; /^# CONFIG_PACKAGE_${sym} is not set/d" .config
+            echo "# CONFIG_PACKAGE_${sym} is not set" >> .config
+          done
+          echo "==== 校验：二轮精简 ===="
+          grep -cE '^CONFIG_PACKAGE_(python3|perl)[^=]*=y' .config || echo "OK: python3/perl 已清空"
+          grep -E '^CONFIG_PACKAGE_(htop|tcpdump|iperf3|nmap-full|tc-full|nano-plus|wakeonlan|luci-ssl|luci-mod-dashboard)=' .config | sort || echo "WARN: 保留项缺失"
           echo "==== 校验：重复文件提供者 ===="
-          grep -nE '^CONFIG_PACKAGE_(nano|tc-tiny|miniupnpd)=' .config && echo "WARN: 仍有冲突包" || echo "OK: 冲突包均已关闭"          echo "==== 校验：重复代理面板是否关闭 ===="
+          grep -nE '^CONFIG_PACKAGE_(nano|tc-tiny|miniupnpd)=' .config && echo "WARN: 仍有冲突包" || echo "OK: 冲突包均已关闭"
+          echo "==== 校验：重复代理面板是否关闭 ===="
           grep -nE '^CONFIG_PACKAGE_(luci-app-clashoo|luci-app-daede|luci-app-nikki|clashoo|nikki|mosdns|smartdns)=' .config && echo "WARN: 仍有冲突面板被打开" || echo "OK: 冲突面板均已关闭"
           echo "==== 校验：node 是否已移除 ===="
           grep -nE '^CONFIG_PACKAGE_node' .config || echo "OK: .config 中已无 node"
