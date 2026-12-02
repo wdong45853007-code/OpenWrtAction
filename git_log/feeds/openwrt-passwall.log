@@ -1,0 +1,10 @@
+<details> <summary> <b>openwrt-passwall new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall/compare/7b42a315d8cf94790cc2f6cac0db530f2ad6e453...74103b6b1f790a7afa64f8bf4bcd0a4030e4df0e)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+74103b6b|lwbwrt|Wed Dec 2 23:39:01 2026 +0800|luci: support custom GitHub proxy URLs
+bd52ae76|lwbwrt|Wed Dec 2 23:18:57 2026 +0800|luci: add GitHub proxy support to rule updates
+</details>

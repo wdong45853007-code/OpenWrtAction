@@ -1,0 +1,13 @@
+<details> <summary> <b>small new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/kenzok8/small/compare/3ce6b38ed040f40e4ec74f113f7a835f3eb46ede...b3b54cddd5cebbf4a1e03dfff1f63b8d9d467135)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+b3b54cdd|action|Wed Dec 2 17:35:35 2026 +0800|⛅ v2ray-geodata: sync upstream
+900cd838|action|Wed Dec 2 17:35:35 2026 +0800|⛅ tuic-client: update to 2.1.0
+7f0e2b53|action|Wed Dec 2 17:35:35 2026 +0800|⛅ trojan-plus: update to 10.0.9
+e9fd541c|action|Wed Dec 2 17:35:35 2026 +0800|⛅ luci-app-passwall2: update to 26.12.1
+00296b2e|action|Wed Dec 2 17:35:35 2026 +0800|⛅ luci-app-passwall: update to 26.12.1
+</details>

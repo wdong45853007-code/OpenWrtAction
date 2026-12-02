@@ -1,0 +1,15 @@
+<details> <summary> <b>openwrt-packages new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/kenzok8/openwrt-packages/compare/8e87a3e0b39ba8f898ee9ef0ba5c27b59d692906...14ce7c68f8576329f9fa41ea9288a0f03bfdbf45)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+14ce7c68|有種|Wed Dec 2 21:42:38 2026 +0800|ddns-go: dedup Makefile (6.18.0)
+0784632c|kenzok8|Wed Dec 2 17:35:25 2026 +0800|Rebuild the package index
+ff479cb4|action|Wed Dec 2 17:35:04 2026 +0800|💭 sync: refresh packages
+a5c64e71|action|Wed Dec 2 17:35:04 2026 +0800|💭 luci-theme-vantage: update to 1.3.0
+30193734|action|Wed Dec 2 17:35:04 2026 +0800|💭 luci-theme-carbon: update to 1.2.1
+a18e841f|action|Wed Dec 2 17:35:04 2026 +0800|💭 luci-theme-argon: fix(theme): stabilize sidebar layout and restore default highlights
+926999df|action|Wed Dec 2 17:35:04 2026 +0800|💭 luci-app-vantage: update to 1.3.0
+</details>

@@ -1,0 +1,11 @@
+<details> <summary> <b>lede new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/coolsnowwolf/lede/compare/dc66310547ae96ff36a80c6df404f6bb7a1af6a4...53bb709d7b197ecd98445a44435aed78c41a0bfc)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+53bb709d7|coolsnowwolf|Thu Dec 3 00:15:10 2026 +0800|kernel: bump 7.3 to 7.3.7
+55f937b0c|coolsnowwolf|Thu Dec 3 00:15:10 2026 +0800|kernel: bump 6.18 to 6.18.66
+c36e3f072|coolsnowwolf|Thu Dec 3 00:15:10 2026 +0800|kernel: bump 6.12 to 6.12.120
+</details>
