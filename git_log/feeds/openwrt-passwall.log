@@ -1,0 +1,11 @@
+<details> <summary> <b>openwrt-passwall new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall/compare/d89ae2efe51824a6dc7a62365781a31f0d63044d...7b42a315d8cf94790cc2f6cac0db530f2ad6e453)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+7b42a315|lwbwrt|Tue Dec 1 23:09:29 2026 +0800|luci: bump 26.12.1
+149c63cd|lwbwrt|Tue Dec 1 22:45:41 2026 +0800|luci: fix redundant TCP DNS proxy rules for sing-box and Xray
+99847261|lwbwrt|Tue Dec 1 22:15:00 2026 +0800|luci: Avoid Tailscale fwmark conflicts
+</details>
