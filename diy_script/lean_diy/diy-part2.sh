@@ -156,6 +156,19 @@ if uci -q get serverchan.serverchan >/dev/null 2>&1; then
     /etc/init.d/serverchan enable >/dev/null 2>&1
     /etc/init.d/serverchan restart >/dev/null 2>&1
 fi
+# TurboACC: 默认开启软件流量分载
+# 注意：软件分载与"全锥型 NAT"(fullcone) 在 conntrack 上互斥，
+# 如果发现游戏 NAT 类型从 1 掉到 3/4，把下面三行注释掉即可恢复。
+if uci -q get turboacc.config >/dev/null 2>&1; then
+    uci set turboacc.config.sw_flow='1'
+    uci commit turboacc
+    /etc/init.d/turboacc restart >/dev/null 2>&1
+fi
+# PassWall2: 默认启用
+if uci -q get 'passwall2.@global[0]' >/dev/null 2>&1; then
+    uci set 'passwall2.@global[0].enabled'='1'
+    uci commit passwall2
+fi
 exit 0
 EOF
 chmod +x files/etc/uci-defaults/99-custom-defaults
