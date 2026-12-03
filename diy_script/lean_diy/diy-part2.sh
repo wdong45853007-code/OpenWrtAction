@@ -112,4 +112,54 @@ if [ -f feeds/packages/libs/libtirpc/Makefile ]; then
     sed -i 's/HOST_CFLAGS += -DGQ/HOST_CFLAGS += -DGQ -std=c99/' feeds/packages/libs/libtirpc/Makefile
 fi
 
+#------------------------------------------------ OpenClash 内核预置 ---------------------------------------------------
+# 编译期就把 meta 内核打进镜像，刷完不用再点"更新核心"（国内直连 GitHub 下载基本必失败）
+OPENCLASH_CORE_DIR="files/etc/openclash/core"
+if [ -n "$(find ./feeds ./package -maxdepth 5 -type d -name 'luci-app-openclash' 2>/dev/null | head -1)" ]; then
+    mkdir -p "$OPENCLASH_CORE_DIR"
+    core_ok=false
+    for u in \
+        "https://raw.githubusercontent.com/vernesong/OpenClash/core/master/meta/clash-linux-amd64.tar.gz" \
+        "https://github.com/vernesong/OpenClash/raw/core/master/meta/clash-linux-amd64.tar.gz" \
+        "https://ghfast.top/https://raw.githubusercontent.com/vernesong/OpenClash/core/master/meta/clash-linux-amd64.tar.gz"; do
+        echo "Downloading OpenClash meta core: $u"
+        if curl -fsSL --retry 2 --connect-timeout 20 -m 300 "$u" -o /tmp/oc-core.tar.gz; then
+            core_ok=true
+            break
+        fi
+        echo "  -> failed, try next mirror"
+    done
+    if $core_ok; then
+        tar -xzf /tmp/oc-core.tar.gz -C "$OPENCLASH_CORE_DIR" 2>/dev/null
+        [ -f "$OPENCLASH_CORE_DIR/clash" ] && mv -f "$OPENCLASH_CORE_DIR/clash" "$OPENCLASH_CORE_DIR/clash_meta"
+        chmod +x "$OPENCLASH_CORE_DIR/clash_meta" 2>/dev/null
+        echo "OpenClash meta core ready: $(ls -lh "$OPENCLASH_CORE_DIR/clash_meta" 2>/dev/null | awk '{print $5}')"
+    else
+        echo "!! WARN: OpenClash core download failed, image will ship without core"
+    fi
+    rm -f /tmp/oc-core.tar.gz
+fi
+#-------------------------------------------- end OpenClash 内核预置 -------------------------------------------------
+
+
+#------------------------------------------------ 默认配置预置 -------------------------------------------------------
+# Netdata 默认只绑 127.0.0.1，LuCI 的仪表盘是浏览器直连 19999，会一直"连接失败"
+if [ -f ./feeds/packages/admin/netdata/files/netdata.init ] || [ -d ./feeds/packages/admin/netdata ] || find ./package ./feeds -maxdepth 4 -type d -name netdata 2>/dev/null | grep -q .; then
+cat << 'EOF' > files/etc/uci-defaults/99-custom-defaults
+#!/bin/sh
+# Netdata: 允许局域网访问 19999
+[ -f /etc/netdata/netdata.conf ] && sed -i -E 's/^[[:space:]]*bind to = 127\.0\.0\.1/bind to = */' /etc/netdata/netdata.conf
+# ServerChan: 默认启用服务
+if uci -q get serverchan.serverchan >/dev/null 2>&1; then
+    uci set serverchan.serverchan.serverchan_enable='1'
+    uci commit serverchan
+    /etc/init.d/serverchan enable >/dev/null 2>&1
+    /etc/init.d/serverchan restart >/dev/null 2>&1
+fi
+exit 0
+EOF
+chmod +x files/etc/uci-defaults/99-custom-defaults
+echo "已预置 uci-defaults: Netdata 绑 0.0.0.0 / ServerChan 默认启用"
+fi
+#---------------------------------------------- end 默认配置预置 -----------------------------------------------------
 echo "DIY2 is complate!"
