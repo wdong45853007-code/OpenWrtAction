@@ -165,4 +165,121 @@ chmod +x files/etc/uci-defaults/99-custom-defaults
 echo "已预置 uci-defaults: Netdata 绑 0.0.0.0 / ServerChan 默认启用"
 fi
 #---------------------------------------------- end 默认配置预置 -----------------------------------------------------
+#---------------------------------------------- DNS 分流(国内/墙外) -----------------------------------------------------
+# AdGuardHome 只管国内(带过滤/统计)；墙外域名走 SSR+ 隧道 DNS；chinadns-ng 用 gfwlist + chnroute 判定
+cat > /etc/init.d/chinadns-ng <<'CDNG_EOF'
+#!/bin/sh /etc/rc.common
+# chinadns-ng：国内走 AGH(127.0.0.1:5300)，墙外走隧道 DNS(127.0.0.1:5335)
+# 国内判定用自建 nft 表 inet dnssplit（不用 ss_spec，避免 SSR+ 重启时被清掉）
+START=20
+STOP=90
+USE_PROCD=1
+PROG=/usr/bin/chinadns-ng
+LIST=/etc/chinadns-ng/chnroute.txt
+GFW=/etc/chinadns-ng/gfwlist.txt
+
+load_lists() {
+	mkdir -p /etc/chinadns-ng
+	[ -s /var/etc/ssrplus/china_ssr.txt ] && {
+		if [ ! -s "$LIST" ] || [ /var/etc/ssrplus/china_ssr.txt -nt "$LIST" ]; then
+			cp /var/etc/ssrplus/china_ssr.txt "$LIST"
+		fi
+	}
+	[ -s "$LIST" ] || wget -qO "$LIST" https://ispip.clang.cn/all_cn.txt 2>/dev/null
+	SRC=/tmp/dnsmasq.d/dnsmasq-ssrplus.d/gfw_list.conf
+	if [ -s "$SRC" ]; then
+		sed -n 's|^server=/\(.*\)/127\.0\.0\.1#5335$|\1|p' "$SRC" | sort -u > "$GFW"
+	fi
+	[ -s "$GFW" ] || wget -qO "$GFW" https://fastly.jsdelivr.net/gh/YW5vbnltb3Vz/domain-list-community@release/gfwlist.txt 2>/dev/null
+	nft list table inet dnssplit >/dev/null 2>&1 || nft add table inet dnssplit
+	nft list set inet dnssplit chn_route >/dev/null 2>&1 || \
+		nft add set inet dnssplit chn_route '{ type ipv4_addr; flags interval; auto-merge; }'
+	nft list set inet dnssplit chn_route6 >/dev/null 2>&1 || \
+		nft add set inet dnssplit chn_route6 '{ type ipv6_addr; flags interval; auto-merge; }'
+	[ -s "$LIST" ] || return 0
+	nft flush set inet dnssplit chn_route 2>/dev/null
+	{ echo 'add element inet dnssplit chn_route {'; awk 'NF{printf "%s,", $0}' "$LIST"; echo '}'; } | nft -f - 2>/dev/null
+}
+
+start_service() {
+	load_lists
+	procd_open_instance
+	procd_set_param command "$PROG" -b 127.0.0.1 -l 5334 \
+		-c 127.0.0.1#5300 \
+		-t 127.0.0.1#5335 \
+		-g "$GFW" \
+		-4 inet@dnssplit@chn_route -6 inet@dnssplit@chn_route6 \
+		-N -n --cache 4096 -o 3
+	procd_set_param respawn 3600 5 0
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_close_instance
+}
+CDNG_EOF
+chmod +x /etc/init.d/chinadns-ng
+
+cat > /usr/bin/chinadns-watchdog.sh <<'CDWD_EOF'
+#!/bin/sh
+# DNS 链路看护：5300=AdGuardHome(国内组) 5334=chinadns-ng(分流) 5335=隧道 dns2tcp(墙外)
+STAMP=/tmp/dns-wd.stamp
+FAIL=/tmp/dns-wd.fail
+
+if ! netstat -ltn 2>/dev/null | grep -q "127.0.0.1:5300"; then
+	logger -t dns-wd "AGH 5300 未监听，重启 AdGuardHome"
+	/etc/init.d/AdGuardHome restart >/dev/null 2>&1
+fi
+
+if ! netstat -ltn 2>/dev/null | grep -q "127.0.0.1:5334"; then
+	logger -t dns-wd "chinadns 5334 未监听，重启 chinadns-ng"
+	/etc/init.d/chinadns-ng restart >/dev/null 2>&1
+fi
+
+ok_tunnel() { nslookup -timeout=2 -port=5335 www.cloudflare.com 127.0.0.1 >/dev/null 2>&1; }
+
+if ok_tunnel; then
+	rm -f "$FAIL"
+	exit 0
+fi
+
+n=$(cat "$FAIL" 2>/dev/null || echo 0)
+n=$((n + 1))
+echo "$n" > "$FAIL"
+
+if [ "$n" -ge 2 ]; then
+	last=$(cat "$STAMP" 2>/dev/null || echo 0)
+	now=$(date +%s)
+	if [ $((now - last)) -ge 600 ]; then
+		echo "$now" > "$STAMP"
+		logger -t dns-wd "隧道 DNS 连续 ${n} 次失败，重启 shadowsocksr"
+		echo 0 > "$FAIL"
+		/etc/init.d/shadowsocksr restart >/dev/null 2>&1 &
+	fi
+fi
+exit 0
+CDWD_EOF
+chmod +x /usr/bin/chinadns-watchdog.sh
+
+cat > /etc/uci-defaults/99-dnssplit <<'DNSSPLIT_EOF'
+#!/bin/sh
+# 首次启动落地 DNS 分流配置：dnsmasq → chinadns-ng → (AGH 国内 | 隧道 墙外)
+[ -x /etc/init.d/chinadns-ng ] && /etc/init.d/chinadns-ng enable
+uci set dhcp.@dnsmasq[0].noresolv='1'
+uci -q delete dhcp.@dnsmasq[0].server
+uci add_list dhcp.@dnsmasq[0].server='127.0.0.1#5334'
+uci commit dhcp
+
+Y=/etc/config/AdGuardHome.yaml
+if [ -f "$Y" ]; then
+	sed -i 's|^  address: 0.0.0.0:3000|  address: 192.168.10.1:3000|' "$Y"
+	awk '/^  bind_hosts:/{print; print "    - 127.0.0.1"; b=1; next} b&&/^    - /{next} b&&!/^    - /{b=0} {print}' "$Y" > /tmp/agh1.tmp && mv /tmp/agh1.tmp "$Y"
+	awk '/^  upstream_dns:/{print; print "    - tls://dns.alidns.com"; print "    - tls://dot.pub"; u=1; next} u&&/^    - /{next} u&&!/^    - /{u=0} {print}' "$Y" > /tmp/agh2.tmp && mv /tmp/agh2.tmp "$Y"
+	awk '/^  fallback_dns:/{print; print "    - 223.5.5.5"; print "    - 119.29.29.29"; f=1; next} f&&/^    - /{next} f&&!/^    - /{f=0} {print}' "$Y" > /tmp/agh3.tmp && mv /tmp/agh3.tmp "$Y"
+fi
+
+grep -q chinadns-watchdog /etc/crontabs/root 2>/dev/null || echo "* * * * * /usr/bin/chinadns-watchdog.sh" >> /etc/crontabs/root
+exit 0
+DNSSPLIT_EOF
+chmod +x /etc/uci-defaults/99-dnssplit
+echo "已预置 DNS 分流: chinadns-ng + AGH(国内) + 隧道(墙外)"
+#---------------------------------------------- end DNS 分流 -----------------------------------------------------
 echo "DIY2 is complate!"
