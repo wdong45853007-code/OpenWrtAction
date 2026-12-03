@@ -156,6 +156,15 @@ if uci -q get serverchan.serverchan >/dev/null 2>&1; then
     /etc/init.d/serverchan enable >/dev/null 2>&1
     /etc/init.d/serverchan restart >/dev/null 2>&1
 fi
+# SSR+: 订阅过滤剔除「优选域名/XHTTP」等非 WS 节点——这类占位域名节点会被自动切换选中且不可用；
+# 同时默认开启故障切换(仅在当前节点探测失败时切换，不追最快)
+if uci -q get 'shadowsocksr.@server_subscribe[0]' >/dev/null 2>&1; then
+    uci set 'shadowsocksr.@server_subscribe[0].filter_words'='过期/重置/套餐/剩余/网址/QQ群/官网/防失联/回国/优选域名/XHTTP'
+    uci set 'shadowsocksr.@global[0].enable_switch'='1'
+    uci set 'shadowsocksr.@global[0].switch_time'='60'
+    uci set 'shadowsocksr.@global[0].switch_timeout'='5'
+    uci commit shadowsocksr
+fi
 # TurboACC: 软件流量分载刻意保持关闭——与 CAKE 整形、全锥 NAT 均互斥；
 # 只有需要极限吞吐且放弃 QoS 时才手动 uci set turboacc.config.sw_flow='1'。
 # PassWall2 / OpenClash 不默认启用：现网只用 SSR+，多套代理共存会互相抢 nft 规则
