@@ -160,6 +160,8 @@ fi
 # 同时默认开启故障切换(仅在当前节点探测失败时切换，不追最快)
 if uci -q get 'shadowsocksr.@server_subscribe[0]' >/dev/null 2>&1; then
     uci set 'shadowsocksr.@server_subscribe[0].filter_words'='过期/重置/套餐/剩余/网址/QQ群/官网/防失联/回国/优选域名/XHTTP'
+    # 无订阅链接：关掉自动更新订阅，避免空订阅/误覆盖节点列表
+    uci set 'shadowsocksr.@server_subscribe[0].auto_update'='0'
     uci set 'shadowsocksr.@global[0].enable_switch'='1'
     uci set 'shadowsocksr.@global[0].switch_time'='60'
     uci set 'shadowsocksr.@global[0].switch_timeout'='5'
