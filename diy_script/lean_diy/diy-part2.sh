@@ -158,11 +158,7 @@ if uci -q get serverchan.serverchan >/dev/null 2>&1; then
 fi
 # TurboACC: 软件流量分载刻意保持关闭——与 CAKE 整形、全锥 NAT 均互斥；
 # 只有需要极限吞吐且放弃 QoS 时才手动 uci set turboacc.config.sw_flow='1'。
-# PassWall2: 默认启用
-if uci -q get 'passwall2.@global[0]' >/dev/null 2>&1; then
-    uci set 'passwall2.@global[0].enabled'='1'
-    uci commit passwall2
-fi
+# PassWall2 / OpenClash 不默认启用：现网只用 SSR+，多套代理共存会互相抢 nft 规则
 exit 0
 EOF
 chmod +x files/etc/uci-defaults/99-custom-defaults
