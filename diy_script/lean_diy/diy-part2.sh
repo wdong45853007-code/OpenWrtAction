@@ -171,7 +171,7 @@ cat > /etc/init.d/chinadns-ng <<'CDNG_EOF'
 #!/bin/sh /etc/rc.common
 # chinadns-ng：国内走 AGH(127.0.0.1:5300)，墙外走隧道 DNS(127.0.0.1:5335)
 # 国内判定用自建 nft 表 inet dnssplit（不用 ss_spec，避免 SSR+ 重启时被清掉）
-START=20
+START=96
 STOP=90
 USE_PROCD=1
 PROG=/usr/bin/chinadns-ng
