@@ -176,6 +176,17 @@ chmod +x files/etc/uci-defaults/99-custom-defaults
 echo "已预置 uci-defaults: Netdata 绑 0.0.0.0 / ServerChan 默认启用"
 fi
 #---------------------------------------------- end 默认配置预置 -----------------------------------------------------
+#---------------------------------------------- 固件排包 -----------------------------------------------------
+# PassWall2 已在本机卸载：实测它的 DNS 接管会把上游套回 chinadns:5334（墙外上游随 SSR+ 停止而死），
+# 一开就整网 DNS 断；nftables.sh 还有 "can't create : nonexistent directory" 的 include 生成缺陷。
+# 固件层面直接不打包，避免下次刷机又装回来。
+if [ -f .config ]; then
+	sed -i \
+		-e 's/^CONFIG_PACKAGE_luci-app-passwall2=.*/# CONFIG_PACKAGE_luci-app-passwall2 is not set/' \
+		-e 's/^CONFIG_PACKAGE_luci-i18n-passwall2-zh-cn=.*/# CONFIG_PACKAGE_luci-i18n-passwall2-zh-cn is not set/' \
+		.config
+fi
+#---------------------------------------------- end 固件排包 -----------------------------------------------------
 #---------------------------------------------- DNS 分流(国内/墙外) -----------------------------------------------------
 # AdGuardHome 只管国内(带过滤/统计)；墙外域名走 SSR+ 隧道 DNS；chinadns-ng 用 gfwlist + chnroute 判定
 cat > /etc/init.d/chinadns-ng <<'CDNG_EOF'
@@ -294,3 +305,4 @@ chmod +x /etc/uci-defaults/99-dnssplit
 echo "已预置 DNS 分流: chinadns-ng + AGH(国内) + 隧道(墙外)"
 #---------------------------------------------- end DNS 分流 -----------------------------------------------------
 echo "DIY2 is complate!"
+
