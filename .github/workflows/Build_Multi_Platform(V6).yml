@@ -462,8 +462,8 @@ jobs:
           fi
           cd openwrt
 
-          # 保留 ssr-plus + passwall2 两套代理面板（passwall2 由用户指定保留）：clashoo / daede / nikki / mosdns / smartdns / bandix 全关，子选项一并清理
-          BLOCK_PKGS="luci-app-clashoo luci-app-daede luci-app-nikki luci-i18n-clashoo clashoo nikki luci-app-mosdns mosdns luci-app-smartdns smartdns luci-i18n-mosdns luci-i18n-smartdns luci-app-ssr-plus_INCLUDE_MosDNS tuic-client luci-app-bandix luci-app-bandix-plus luci-i18n-bandix wg-installer-client"
+          # 只保留 ssr-plus 一套代理面板；passwall2 已从固件彻底移除（2026-12-04）：clashoo / daede / nikki / mosdns / smartdns / bandix 全关，子选项一并清理
+          BLOCK_PKGS="luci-app-clashoo luci-app-daede luci-app-nikki luci-i18n-clashoo clashoo nikki luci-app-mosdns mosdns luci-app-smartdns smartdns luci-i18n-mosdns luci-i18n-smartdns luci-app-ssr-plus_INCLUDE_MosDNS tuic-client luci-app-bandix luci-app-bandix-plus luci-i18n-bandix wg-installer-client luci-app-passwall2 luci-i18n-passwall2"
           force_off() {
             for pkg in $BLOCK_PKGS; do
               sed -i -E "/^CONFIG_PACKAGE_${pkg}([_-][^=]*)?=/d; /^# CONFIG_PACKAGE_${pkg}([_-][^ ]*)? is not set/d" .config
@@ -535,6 +535,8 @@ jobs:
           grep -E '^CONFIG_PACKAGE_wg-installer-client' .config && echo "WARN: wg-installer-client 仍被选中" || echo "OK: wg-installer-client 已关闭"
           echo "==== 校验：wg-installer-server 是否保留 ===="
           grep -E '^CONFIG_PACKAGE_wg-installer-server=' .config || echo "WARN: wg-installer-server 未选中"
+          echo "==== 校验：passwall2 是否已移除 ===="
+          grep -nE '^CONFIG_PACKAGE_(luci-app-passwall2|luci-i18n-passwall2)' .config && echo "WARN: passwall2 仍在" || echo "OK: passwall2 已移除"
           
 
       - name: Git Restore Mtime (True SSoT) And DL Restore Time
