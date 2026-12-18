@@ -131,5 +131,21 @@ chmod +x files/etc/uci-defaults/99-custom-defaults
 echo "已预置 uci-defaults: Netdata 绑 0.0.0.0 / ServerChan 默认启用"
 fi
 #---------------------------------------------- end 默认配置预置 -----------------------------------------------------
+
+#------------------------------------------------ opkg 源修复 -------------------------------------------------------
+# 腾讯 LEDE 镜像只同步官方 feed（base/luci/packages/routing/telephony），
+# istore/kenzo/small/passwall2/passwall_packages/video 在镜像上不存在（404，wget exit 8），
+# 首次启动时从 distfeeds.conf 移除这些死链，避免 opkg update 报 Collected errors
+mkdir -p files/etc/uci-defaults
+cat << 'EOF' > files/etc/uci-defaults/99-fix-opkg-feeds
+#!/bin/sh
+F=/etc/opkg/distfeeds.conf
+[ -f "$F" ] || exit 0
+sed -i -E '/\/packages\/x86_64\/(istore|kenzo|passwall2|passwall_packages|small|video)([[:space:]]|$)/d' "$F"
+exit 0
+EOF
+chmod +x files/etc/uci-defaults/99-fix-opkg-feeds
+echo "已预置 uci-defaults: 清理 opkg distfeeds 中镜像不存在的自定义 feed"
+#---------------------------------------------- end opkg 源修复 -------------------------------------------------------
 echo "DIY2 is complate!"
 
