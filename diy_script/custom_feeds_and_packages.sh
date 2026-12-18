@@ -2,7 +2,6 @@
 
 # feeds扩展内容
 export repos=(
-  "src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main"
   "src-git OpenClash https://github.com/vernesong/OpenClash;master"
   "src-git kenzo https://github.com/kenzok8/openwrt-packages.git;master"
   "src-git small https://github.com/kenzok8/small.git;master"

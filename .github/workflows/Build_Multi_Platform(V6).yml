@@ -525,10 +525,8 @@ jobs:
           echo "==== 校验：代理面板（应只剩 OpenClash）===="
           grep -E '^CONFIG_PACKAGE_luci-app-openclash=' .config || echo "WARN: luci-app-openclash 未选中"
           grep -nE '^CONFIG_PACKAGE_(luci-app-ssr-plus|luci-app-passwall|luci-app-passwall2|luci-app-mosdns|luci-app-smartdns|luci-app-adguardhome|luci-app-bandix|luci-app-v2ray-server|luci-app-clashoo|luci-app-daede|luci-app-nikki)=' .config && echo "WARN: 仍有已移除面板被打开" || echo "OK: 多余代理面板均已关闭"
-          echo "==== 校验：wg-installer-client 是否已关闭（与 server 抢同一个 wg.sh）===="
-          grep -E '^CONFIG_PACKAGE_wg-installer-client' .config && echo "WARN: wg-installer-client 仍被选中" || echo "OK: wg-installer-client 已关闭"
-          echo "==== 校验：wg-installer-server 是否保留 ===="
-          grep -E '^CONFIG_PACKAGE_wg-installer-server=' .config || echo "WARN: wg-installer-server 未选中"
+          echo "==== 校验：wg-installer 是否已全部移除 ===="
+          grep -E '^CONFIG_PACKAGE_wg-installer-(client|server)=' .config && echo "WARN: wg-installer 仍被选中" || echo "OK: wg-installer 已移除"
           
 
       - name: Git Restore Mtime (True SSoT) And DL Restore Time
