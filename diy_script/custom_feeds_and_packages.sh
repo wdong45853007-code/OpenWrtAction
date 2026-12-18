@@ -3,12 +3,7 @@
 # feeds扩展内容
 export repos=(
   "src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main"
-  "src-git passwall https://github.com/Openwrt-Passwall/openwrt-passwall.git;main"
-  "src-git passwall2 https://github.com/Openwrt-Passwall/openwrt-passwall2.git;main"
-  "src-git helloworld https://github.com/fw876/helloworld;master"
   "src-git OpenClash https://github.com/vernesong/OpenClash;master"
-  "src-git ghfu https://github.com/smallprogram/openwrt-ghfu.git;main"
-  "src-git accesspolicycontroller https://github.com/smallprogram/openwrt-access-policy-controller.git;main"
   "src-git kenzo https://github.com/kenzok8/openwrt-packages.git;master"
   "src-git small https://github.com/kenzok8/small.git;master"
   "src-git istore https://github.com/istoreos/istore.git;main"
@@ -75,25 +70,7 @@ clone_custom_packages () {
     # 该主题 Makefile 使用相对路径 ../../luci.mk, 在 package/custom_packages 下无法找到, 改为 feeds 中的路径
     # sed -i 's#^include[[:blank:]]\+\.\./\.\./luci\.mk#include $(TOPDIR)/feeds/luci/luci.mk#' "${path}luci-theme-ctmodem/luci-theme-ctmodem/Makefile"
 
-    git clone https://github.com/sbwml/luci-app-mosdns -b v5 ${path}mosdns
-
-    git clone https://github.com/sirpdboy/netspeedtest.git ${path}netspeedtest
-
-    # git clone https://github.com/pymumu/openwrt-smartdns.git ${path}openwrt-smartdns
-    git clone https://github.com/pymumu/luci-app-smartdns.git ${path}luci-app-smartdns
-
-    git clone -b v0.12.12 --single-branch https://github.com/timsaya/openwrt-bandix.git ${path}openwrt-bandix
-    git clone https://github.com/timsaya/luci-app-bandix.git ${path}luci-app-bandix
-
-    git clone https://github.com/timsaya/openwrt-bandix-plus.git ${path}openwrt-bandix-plus
-    git clone https://github.com/timsaya/luci-app-bandix-plus.git ${path}luci-app-bandix-plus
-    
-    # git clone https://github.com/destan19/OpenAppFilter.git ${path}OpenAppFilter
-
-    
-
-    # sed -i '/^[\t ]*PKG_VERSION:=/ s/\(PKG_VERSION:= *\)[^0-9.]*\([0-9.]*\)[^0-9.]*/\1\2/' "${path}luci-theme-alpha-reborn/Makefile"
-# [已移除主题]     sed -i '/^[\t ]*PKG_VERSION:=/ s/\(PKG_VERSION:= *\)[^0-9.]*\([0-9.]*\)[^0-9.]*/\1\2/' "${path}luci-theme-alpha/Makefile"
+    # 主题
 
     
     local target="luci.main.mediaurlbase="
@@ -153,6 +130,4 @@ EOF
     # LEDE 24.10 已移除 Turbo ACC 应用（fw4 时代改由防火墙页面的流量分载 + fullcone 承担），从 jell 取回面板
     jell_sparse_clone luci-app-turboacc
     jell_sparse_clone luci-app-socat
-    # jell_sparse_clone luci-app-verysync   # 已取消编译，不再拉源码
-    jell_sparse_clone luci-app-v2ray-server
 }
